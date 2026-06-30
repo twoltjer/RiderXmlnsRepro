@@ -1,0 +1,26 @@
+<Window x:Class="WpfApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lib="ConvertersLib"
+        Title="Rider xmlns alias repro" Height="220" Width="420">
+
+    <Window.Resources>
+        <!-- The following two lines fail to resolve in Rider, but build and run fine -->
+        <lib:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        <lib:BoolToVisibilityReverseConverter x:Key="BoolToVisibilityReverseConverter" />
+    </Window.Resources>
+
+    <StackPanel Margin="16">
+        <CheckBox x:Name="Toggle" Content="Check me!" Margin="4" />
+
+        <TextBlock Margin="4" FontWeight="Bold"
+                   Text="Hello from BoolToVisibilityConverter"
+                   Visibility="{Binding IsChecked, ElementName=Toggle,
+                                Converter={StaticResource BoolToVisibilityConverter}}" />
+        
+        <TextBlock Margin="4" FontWeight="Bold"
+                   Text="Hello from BoolToVisibilityReverseConverter"
+                   Visibility="{Binding IsChecked, ElementName=Toggle,
+                                Converter={StaticResource BoolToVisibilityReverseConverter}}" />
+    </StackPanel>
+</Window>
